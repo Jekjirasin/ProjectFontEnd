@@ -13,7 +13,7 @@ class _CertificateState extends State<Certificate> {
     return Scaffold(
       appBar: AppBar(
         // แสดงปุ่ม back อัตโนมัติเมื่อมีหน้าเดิมอยู่ใน stack
-        title: const Text("ใบรับรองcertificatepage.dart", style: TextStyle(fontSize: 20)),
+        title: const Text("ใบรับรอง", style: TextStyle(fontSize: 20)),
         backgroundColor: const Color.fromARGB(255, 129, 236, 132),
         centerTitle: true,
       ),

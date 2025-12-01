@@ -20,6 +20,7 @@ dependencies:
   cupertino_icons: ^1.0.8  # ไอคอน iOS
   shared_preferences: ^2.3.2
   syncfusion_flutter_pdfviewer: ^31.1.19
+  flutter_launcher_icons: ^0.13.1
   
 
 dev_dependencies:
@@ -32,13 +33,12 @@ flutter:
 
   assets:
     - .env
+    - assets/safevege_icon.png
     
 flutter_icons:
   android: true
   ios: true
-  image_path: assets/firstpage_icon.png
-
-  # ถ้าอยากสวยบน Android 8-14 (adaptive icon):
-  adaptive_icon_foreground: assets/firstpage_icon.png
-  adaptive_icon_background: "#FFFFFF"   # หรือใส่รูป background ก็ได้
+  image_path: "assets/safevege_icon.png"
+  adaptive_icon_background: "#8DE39C"
+  adaptive_icon_foreground: "assets/safevege_icon.png"
   min_sdk_android: 21

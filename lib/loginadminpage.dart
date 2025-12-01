@@ -83,7 +83,7 @@ class _LoginadminpageState extends State<Loginadminpage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text("เข้าสู่ระบบผู้ดูแลloginadminpage.dart", style: TextStyle(fontSize: 24)),
+        title: const Text("เข้าสู่ระบบผู้ดูแล", style: TextStyle(fontSize: 24)),
         backgroundColor: const Color.fromARGB(255, 129, 236, 132),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),

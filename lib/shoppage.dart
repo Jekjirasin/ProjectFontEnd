@@ -571,8 +571,8 @@ class _ShoppageState extends State<Shoppage> {
                           ),
                           const Spacer(),
                           OutlinedButton.icon(
-                            icon: const Icon(Icons.navigation, size: 18),
-                            label: const Text("นำทาง"),
+                            icon: const Icon(Icons.edit, size: 18),
+                            label: const Text("แก้ไขข้อมูล"),
                             style: OutlinedButton.styleFrom(
                               foregroundColor: Colors.black87,
                               side: const BorderSide(
@@ -583,9 +583,19 @@ class _ShoppageState extends State<Shoppage> {
                                 vertical: 8,
                               ),
                             ),
-                            onPressed: () {
-                              // TODO: เพิ่มพิกัดนำทาง
-                              // launchUrl(Uri.parse("https://www.google.com/maps?q=<lat>,<lng>"));
+                            onPressed: () async {
+                              // ถ้า Shopeditpage ไม่มีพารามิเตอร์ ใช้แบบนี้ได้เลย
+                              final bool? refreshed =
+                                  await Navigator.push<bool>(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => const Shopeditpage(),
+                                    ),
+                                  );
+
+                              if (refreshed == true && mounted) {
+                                await _fetchShop(); // โหลดข้อมูลร้านใหม่หลังจากแก้ไข
+                              }
                             },
                           ),
                         ],
@@ -662,19 +672,25 @@ class _ShoppageState extends State<Shoppage> {
 
     // item เรียบง่าย: ซ้ายชื่อผัก / ขวาเป็นสถานะหรือปุ่ม
     Widget _plainItem({required String text, required Widget right}) {
-      return Row(
-        children: [
-          const Icon(Icons.eco, color: Colors.black54, size: 18),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              text,
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 8), // ← เพิ่มระยะห่างตรงนี้
+        child: Row(
+          children: [
+            const Icon(Icons.eco, color: Colors.black54, size: 18),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                text,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
             ),
-          ),
-          const SizedBox(width: 8),
-          right,
-        ],
+            const SizedBox(width: 8),
+            right,
+          ],
+        ),
       );
     }
 
@@ -729,15 +745,13 @@ class _ShoppageState extends State<Shoppage> {
             else
               Column(
                 children: [
-                  for (int i = 0; i < g.pending.length; i++) ...[
+                  for (final item in g.pending)
                     _plainItem(
-                      text: (g.pending[i].vegeName.trim().isEmpty)
+                      text: (item.vegeName.trim().isEmpty)
                           ? '— ไม่ระบุชื่อผัก —'
-                          : g.pending[i].vegeName,
+                          : item.vegeName,
                       right: _StatusChip.pending(),
                     ),
-                    if (i != g.pending.length - 1) const _ItemDivider(),
-                  ],
                 ],
               ),
 
@@ -765,17 +779,15 @@ class _ShoppageState extends State<Shoppage> {
             else
               Column(
                 children: [
-                  for (int i = 0; i < g.approved.length; i++) ...[
+                  for (final item in g.approved)
                     _plainItem(
-                      text: (g.approved[i].vegeName.trim().isEmpty)
+                      text: (item.vegeName.trim().isEmpty)
                           ? '— ไม่ระบุชื่อผัก —'
-                          : g.approved[i].vegeName,
+                          : item.vegeName,
                       right: ElevatedButton.icon(
-                        onPressed:
-                            (g.approved[i].resultId == null ||
-                                g.approved[i].resultId == 0)
+                        onPressed: (item.resultId == null || item.resultId == 0)
                             ? null
-                            : () => _openCertificate(g.approved[i].resultId!),
+                            : () => _openCertificate(item.resultId!),
                         icon: const Icon(Icons.picture_as_pdf),
                         label: const Text('ใบรับรอง'),
                         style: ElevatedButton.styleFrom(
@@ -792,8 +804,6 @@ class _ShoppageState extends State<Shoppage> {
                         ),
                       ),
                     ),
-                    if (i != g.approved.length - 1) const _ItemDivider(),
-                  ],
                 ],
               ),
 
@@ -807,18 +817,18 @@ class _ShoppageState extends State<Shoppage> {
             else
               Column(
                 children: [
-                  for (int i = 0; i < g.rejected.length; i++) ...[
+                  for (final item in g.rejected)
                     _plainItem(
-                      text: (g.rejected[i].vegeName.trim().isEmpty)
+                      text: (item.vegeName.trim().isEmpty)
                           ? '— ไม่ระบุชื่อผัก —'
-                          : g.rejected[i].vegeName,
+                          : item.vegeName,
                       right: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           _StatusChip.rejected(),
                           const SizedBox(width: 8),
                           OutlinedButton.icon(
-                            onPressed: () => _onReRequest(g.rejected[i]),
+                            onPressed: () => _onReRequest(item),
                             icon: const Icon(Icons.refresh),
                             label: const Text("ส่งตรวจอีกครั้ง"),
                             style: OutlinedButton.styleFrom(
@@ -834,8 +844,6 @@ class _ShoppageState extends State<Shoppage> {
                         ],
                       ),
                     ),
-                    if (i != g.rejected.length - 1) const _ItemDivider(),
-                  ],
                 ],
               ),
           ],

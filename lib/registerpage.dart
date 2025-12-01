@@ -116,7 +116,7 @@ class _RegisterpageState extends State<Registerpage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text("สมัครสมาชิกregisterpage.dart", style: TextStyle(fontSize: 24)),
+        title: const Text("สมัครสมาชิก", style: TextStyle(fontSize: 24)),
         backgroundColor: const Color.fromARGB(255, 129, 236, 132),
         centerTitle: true,
       ),

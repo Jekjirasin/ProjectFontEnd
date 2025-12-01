@@ -235,7 +235,7 @@ class _ShopeditpageState extends State<Shopeditpage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('แก้ไขข้อมูลร้านค้าshopeditpage.dart', style: TextStyle(fontSize: 24)),
+        title: const Text('แก้ไขข้อมูลร้านค้า', style: TextStyle(fontSize: 24)),
         backgroundColor: const Color.fromARGB(255, 129, 236, 132),
       ),
       body: SafeArea(

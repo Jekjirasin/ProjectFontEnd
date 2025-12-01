@@ -22,7 +22,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.safevege"
+        applicationId = "com.SafeVege.app"
         minSdk = 21
         targetSdk = 34
         versionCode = 1

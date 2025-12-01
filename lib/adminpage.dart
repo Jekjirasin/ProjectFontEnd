@@ -664,7 +664,7 @@ class _AdminpageState extends State<Adminpage> {
             ),
           ),
           title: const Text(
-            "คำขอตรวจสอบ adminpage.dart",
+            "คำขอตรวจสอบ",
             style: TextStyle(fontSize: 24, color: Colors.white),
           ),
           centerTitle: true,

@@ -313,7 +313,7 @@ class _AppointmentpageState extends State<Appointmentpage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          "นัดวันตรวจappointmentpage.dart",
+          "นัดวันตรวจ",
           style: TextStyle(fontSize: 24),
         ),
         backgroundColor: const Color.fromARGB(255, 129, 236, 132),
@@ -361,6 +361,10 @@ class _AppointmentpageState extends State<Appointmentpage> {
                       decoration: BoxDecoration(
                         color: lightBg,
                         borderRadius: BorderRadius.circular(16),
+                        border: Border.all(
+                          color: const Color(0xFF2E7D32), // สีเขียวเข้ม
+                          width: 2,
+                        ),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -502,6 +506,10 @@ class _AppointmentpageState extends State<Appointmentpage> {
                       decoration: BoxDecoration(
                         color: lightBg,
                         borderRadius: BorderRadius.circular(16),
+                        border: Border.all(
+                          color: const Color(0xFF2E7D32), // สีเขียวเข้ม
+                          width: 2,
+                        ),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
